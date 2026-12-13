@@ -1,0 +1,7 @@
+*
+!requirements-api.txt
+!src/
+!src/__init__.py
+!src/app.py
+!models/
+!models/**

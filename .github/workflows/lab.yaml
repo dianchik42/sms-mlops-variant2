@@ -1,0 +1,38 @@
+name: Проверка лабораторной
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - name: Установка зависимостей
+        run: |
+          if [ -f requirements.lock.txt ]; then python -m pip install -r requirements.lock.txt; else python -m pip install -r requirements.txt; fi
+          python -m pip check
+          python -m pip freeze > requirements.lock.txt
+          python -m venv .api-env
+          .api-env/bin/python -m pip install -r requirements-api.txt
+          .api-env/bin/python -m pip freeze > requirements-api.txt
+      - name: Данные и шесть экспериментов
+        run: |
+          if [ ! -f data/manifest.json ]; then python -m src.prepare; fi
+          python -m src.train
+          python -m src.export
+      - name: Docker, обновление, откат и Compose
+        run: python -m src.deploy
+      - name: Сохранение результатов
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: variant2-results
+          path: |
+            data/
+            models/
+            results/
+            sample_request.json
+            requirements*.txt

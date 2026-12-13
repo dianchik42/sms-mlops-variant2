@@ -1,0 +1,6 @@
+.venv/
+.api-env/
+__pycache__/
+*.pyc
+mlflow-data/
+.env

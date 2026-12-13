@@ -1,0 +1,4 @@
+* text=auto
+data/** -text
+*.joblib binary
+*.zip binary
