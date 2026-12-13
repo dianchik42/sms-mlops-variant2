@@ -5,5 +5,79 @@
   "runner": "ubuntu-24.04",
   "python": "3.12.8",
   "artifact_id": 16664859094,
-  "created_at": "2026-12-13T08:35:18Z"
+  "created_at": "2026-12-13T08:35:18Z",
+  "reproduction": {
+    "url": "https://github.com/dianchik42/sms-mlops-variant2/actions/runs/49088248557",
+    "tested_commit": "c4cca4f72b4434fdf577ba80e10ece388c548f37",
+    "conclusion": "success",
+    "data_and_metrics_equal": true,
+    "model_hashes_equal": {
+      "v1": false,
+      "v2": false
+    },
+    "docker_and_compose": "passed",
+    "export_predictions": {
+      "v1": {
+        "rows": 5159,
+        "predictions_equal": true,
+        "probabilities_allclose": true,
+        "rtol": 1e-10,
+        "atol": 1e-12
+      },
+      "v2": {
+        "rows": 5159,
+        "predictions_equal": true,
+        "probabilities_allclose": true,
+        "max_absolute_probability_difference": 3.4147296101849633e-11,
+        "atol": 1e-09
+      }
+    }
+  },
+  "local_verification": {
+    "os": "Windows",
+    "python": "3.12.2",
+    "registry_snapshot_loaded": true,
+    "champion_export_equal": true,
+    "http_api": {
+      "tag": "v2",
+      "health": {
+        "status": "ok",
+        "model_version": "2",
+        "image_tag": "sms-filter:v2"
+      },
+      "test_rows": 774,
+      "predictions_equal": true,
+      "probabilities_equal": true,
+      "invalid_status_codes": [
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422
+      ],
+      "batch_latency_ms_median": 22.21049997024238,
+      "sample_request": {
+        "texts": [
+          "See you tomorrow at the station.",
+          "Congratulations! Claim your FREE cash prize now!"
+        ]
+      },
+      "sample_response": {
+        "predictions": [
+          "ham",
+          "spam"
+        ],
+        "spam_probability": [
+          0.006381965720806735,
+          0.9942313791432745
+        ],
+        "model_version": "2"
+      }
+    }
+  }
 }
