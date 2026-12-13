@@ -1,0 +1,18 @@
+{
+  "name": "sms-filter-variant2",
+  "alias": "champion",
+  "versions": [
+    {
+      "version": "1",
+      "role": "baseline",
+      "run_id": "874c5df8b89040e6ae10d8942a022a26",
+      "experiment": 2
+    },
+    {
+      "version": "2",
+      "role": "champion",
+      "run_id": "bf9cdc87a6aa4fc5ae1e1fb8d41d6ead",
+      "experiment": 6
+    }
+  ]
+}

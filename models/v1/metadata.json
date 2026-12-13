@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "role": "baseline",
+  "run_id": "874c5df8b89040e6ae10d8942a022a26",
+  "experiment": 2,
+  "image_tag": "sms-filter:v1",
+  "sha256": "055071a06f619d2e13074057a887eac2b840a7813f8a10ca629d2bf2180cc8aa"
+}

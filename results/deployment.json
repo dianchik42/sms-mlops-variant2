@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "images": [
+    {
+      "tag": "sms-filter:v1",
+      "id": "sha256:b2856053b9bec1ae7a3544cd50abd70629e7bcaa0586a122e5c697fb481825af",
+      "size_bytes": 412802108
+    },
+    {
+      "tag": "sms-filter:v2",
+      "id": "sha256:8b18844307104502cd0245de5c3a4ab423b4b3c66613326824c13e247b5d2540",
+      "size_bytes": 411875808
+    }
+  ],
+  "steps": [
+    {
+      "phase": "initial",
+      "container_health": "healthy",
+      "tag": "v1",
+      "health": {
+        "status": "ok",
+        "model_version": "1",
+        "image_tag": "sms-filter:v1"
+      },
+      "test_rows": 774,
+      "predictions_equal": true,
+      "probabilities_equal": true,
+      "invalid_status_codes": [
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422
+      ],
+      "batch_latency_ms_median": 4.2396574999941095,
+      "sample_request": {
+        "texts": [
+          "See you tomorrow at the station.",
+          "Congratulations! Claim your FREE cash prize now!"
+        ]
+      },
+      "sample_response": {
+        "predictions": [
+          "ham",
+          "spam"
+        ],
+        "spam_probability": [
+          0.001913399234764135,
+          0.9989124353850183
+        ],
+        "model_version": "1"
+      }
+    },
+    {
+      "phase": "update",
+      "container_health": "healthy",
+      "tag": "v2",
+      "health": {
+        "status": "ok",
+        "model_version": "2",
+        "image_tag": "sms-filter:v2"
+      },
+      "test_rows": 774,
+      "predictions_equal": true,
+      "probabilities_equal": true,
+      "invalid_status_codes": [
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422
+      ],
+      "batch_latency_ms_median": 3.855831999999282,
+      "sample_request": {
+        "texts": [
+          "See you tomorrow at the station.",
+          "Congratulations! Claim your FREE cash prize now!"
+        ]
+      },
+      "sample_response": {
+        "predictions": [
+          "ham",
+          "spam"
+        ],
+        "spam_probability": [
+          0.006381965720806735,
+          0.9942313791432745
+        ],
+        "model_version": "2"
+      }
+    },
+    {
+      "phase": "rollback",
+      "container_health": "healthy",
+      "tag": "v1",
+      "health": {
+        "status": "ok",
+        "model_version": "1",
+        "image_tag": "sms-filter:v1"
+      },
+      "test_rows": 774,
+      "predictions_equal": true,
+      "probabilities_equal": true,
+      "invalid_status_codes": [
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422,
+        422
+      ],
+      "batch_latency_ms_median": 4.4903250000061234,
+      "sample_request": {
+        "texts": [
+          "See you tomorrow at the station.",
+          "Congratulations! Claim your FREE cash prize now!"
+        ]
+      },
+      "sample_response": {
+        "predictions": [
+          "ham",
+          "spam"
+        ],
+        "spam_probability": [
+          0.001913399234764135,
+          0.9989124353850183
+        ],
+        "model_version": "1"
+      }
+    }
+  ],
+  "compose_ps": {
+    "Command": "\"python -m uvicorn s…\"",
+    "CreatedAt": "2026-12-13 08:37:03 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "61cbccf607fb",
+    "Image": "sms-filter:v2",
+    "Labels": "com.docker.compose.service=api,com.docker.compose.version=2.38.2,com.docker.compose.depends_on=,com.docker.compose.project.config_files=/home/runner/work/sms-mlops-variant2/sms-mlops-variant2/compose.yaml,com.docker.compose.project.working_dir=/home/runner/work/sms-mlops-variant2/sms-mlops-variant2,com.docker.compose.oneoff=False,com.docker.compose.project=sms-variant2,com.docker.compose.config-hash=7d3e03af86c5d2595a05fdf5d9ea0e689cb00ac535a5426350e028d688ba3a72,com.docker.compose.container-number=1,com.docker.compose.image=sha256:8b18844307104502cd0245de5c3a4ab423b4b3c66613326824c13e247b5d2540",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "sms-variant2-api-1",
+    "Names": "sms-variant2-api-1",
+    "Networks": "sms-variant2_default",
+    "Ports": "127.0.0.1:8000->8000/tcp",
+    "Project": "sms-variant2",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8000,
+        "PublishedPort": 8000,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "5 seconds ago",
+    "Service": "api",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 5 seconds (healthy)"
+  },
+  "compose_check": {
+    "tag": "v2",
+    "health": {
+      "status": "ok",
+      "model_version": "2",
+      "image_tag": "sms-filter:v2"
+    },
+    "test_rows": 774,
+    "predictions_equal": true,
+    "probabilities_equal": true,
+    "invalid_status_codes": [
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422
+    ],
+    "batch_latency_ms_median": 4.222556499968277,
+    "sample_request": {
+      "texts": [
+        "See you tomorrow at the station.",
+        "Congratulations! Claim your FREE cash prize now!"
+      ]
+    },
+    "sample_response": {
+      "predictions": [
+        "ham",
+        "spam"
+      ],
+      "spam_probability": [
+        0.006381965720806735,
+        0.9942313791432745
+      ],
+      "model_version": "2"
+    }
+  },
+  "model_hashes_unchanged": true
+}

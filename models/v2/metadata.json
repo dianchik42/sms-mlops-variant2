@@ -1,0 +1,8 @@
+{
+  "version": "2",
+  "role": "champion",
+  "run_id": "bf9cdc87a6aa4fc5ae1e1fb8d41d6ead",
+  "experiment": 6,
+  "image_tag": "sms-filter:v2",
+  "sha256": "507fea222a790d678072f48c799e496a2e47bbb9d361d470b608c23bfead8716"
+}

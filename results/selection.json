@@ -1,0 +1,5 @@
+{
+  "rule": "maximum validation F1(spam), then precision, then experiment number",
+  "winner": 6,
+  "reason": "TF-IDF is fitted only on train; test is used after selection; exported pipelines include preprocessing."
+}

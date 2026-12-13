@@ -1,0 +1,28 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+  "citation": "https://doi.org/10.24432/C5CC84",
+  "feature": "text",
+  "target": "label",
+  "positive_class": "spam",
+  "selection_metric": "validation F1(spam)",
+  "seed": 2026,
+  "raw_rows": 5574,
+  "rows": 5159,
+  "removed_rows": 415,
+  "conflicting_keys": 0,
+  "deduplication": "NFKC, casefold, collapsed whitespace; before split",
+  "classes": {
+    "ham": 4517,
+    "spam": 642
+  },
+  "split_counts": {
+    "train": 3611,
+    "validation": 774,
+    "test": 774
+  },
+  "sha256": {
+    "SMSSpamCollection": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+    "sms.csv": "d14d9dd14cb5e66d0d64973a0af5668d7eb41c8f9b7ec9a643952ed4fa82d2a5",
+    "split.json": "e632a425eb9ed1a2878e95f32cece25abe18a9c36e7564797f02c9d3b3b2aa67"
+  }
+}
